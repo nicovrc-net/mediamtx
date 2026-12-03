@@ -203,6 +203,10 @@ func (c *conn) onDescribe(ctx *gortsplib.ServerHandlerOnDescribeCtx,
 		}, nil, err
 	}
 
+    if stream != nil && stream.Desc != nil {
+        stream.Desc.Title = ctx.Path
+    }
+
 	return &base.Response{
 		StatusCode: base.StatusOK,
 	}, strm, nil
