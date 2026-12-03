@@ -156,6 +156,7 @@ func (c *conn) onDescribe(ctx *gortsplib.ServerHandlerOnDescribeCtx,
 		AccessRequest: defs.PathAccessRequest{
 			Name:                 ctx.Path,
 			Query:                ctx.Query,
+			Title:                ctx.Path,
 			Proto:                auth.ProtocolRTSP,
 			ID:                   &c.uuid,
 			Credentials:          rtsp.Credentials(ctx.Request),
@@ -202,10 +203,6 @@ func (c *conn) onDescribe(ctx *gortsplib.ServerHandlerOnDescribeCtx,
 			StatusCode: base.StatusBadRequest,
 		}, nil, err
 	}
-
-    if res.stream != nil && res.stream.Desc != nil {
-        res.stream.Desc.Title = ctx.Path
-    }
 
 	return &base.Response{
 		StatusCode: base.StatusOK,
